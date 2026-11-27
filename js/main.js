@@ -75,21 +75,19 @@ function initProjectFilters() {
 
       const filterValue = btn.getAttribute('data-filter');
 
-      // Filtrar tarjetas
+      // Filtrar tarjetas usando clase CSS para respetar layouts grid/flex
       projectCards.forEach(card => {
         const cardCategories = card.getAttribute('data-category')?.split(' ') || [];
-        
+
         if (filterValue === 'all' || cardCategories.includes(filterValue)) {
-          card.style.display = 'flex';
+          card.classList.remove('is-hidden');
           card.style.opacity = '0';
-          card.style.transform = 'translateY(10px)';
-          setTimeout(() => {
-            card.style.transition = 'all 0.3s ease';
+          requestAnimationFrame(() => {
+            card.style.transition = 'opacity 0.25s ease';
             card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          }, 30);
+          });
         } else {
-          card.style.display = 'none';
+          card.classList.add('is-hidden');
         }
       });
     });
