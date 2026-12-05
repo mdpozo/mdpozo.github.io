@@ -189,8 +189,8 @@ const projectsData = {
     tags: ['Flutter 3', 'Dart', 'Material 3', 'Google Calendar API', 'OAuth2']
   },
   patinetes: {
-    title: 'EcoScoot / Alquiler de Patinetes',
-    category: 'Java 21 · JavaFX · Arquitectura Modular (MVC + DAO)',
+    title: 'EcoScoot — Gestión de Flotas',
+    category: 'Gestión de flotas urbanas · Java 21 · JavaFX',
     image: 'assets/img/proyecto-patinetes.svg',
     summary: 'Plataforma desktop integral para la monitorización, telemetría y facturación de una flota urbana de patinetes eléctricos.',
     uiDecisions: 'Interfaz desktop profesional inspirada en dashboards de logística moderna, indicadores cromáticos de batería y tablas interactivas con estados dinámicos.',
