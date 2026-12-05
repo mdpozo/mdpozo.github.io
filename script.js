@@ -189,7 +189,7 @@ const projectsData = {
     tags: ['Flutter 3', 'Dart', 'Material 3', 'Google Calendar API', 'OAuth2']
   },
   patinetes: {
-    title: 'EcoScoot — Gestión de Flotas',
+    title: 'Gestión de Patinetes',
     category: 'Gestión de flotas urbanas · Java 21 · JavaFX',
     image: 'assets/img/proyecto-patinetes.svg',
     summary: 'Plataforma desktop integral para la monitorización, telemetría y facturación de una flota urbana de patinetes eléctricos.',
