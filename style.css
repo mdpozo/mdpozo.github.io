@@ -1,0 +1,1243 @@
+/* ============================================================================
+ * PORTFOLIO RETRO WINDOWS 95/98/XP — MANU (devManuD)
+ * CSS3 puro en local (sin Tailwind ni compiladores).
+ * Basado en las clases biseladas y paleta clásica de la web de referencia.
+ * ============================================================================ */
+
+:root {
+  --font-pixel: "VT323", "MS Sans Serif", monospace;
+  --win-bg: #245EDC;
+  --win-gray: #c0c0c0;
+  --win-dark-gray: #808080;
+  --win-light-gray: #dfdfdf;
+  --win-white: #ffffff;
+  --win-black: #000000;
+  --win-blue: #000080;
+  --win-teal: #008080;
+  --win-green: #008000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--win-bg);
+  color: var(--win-black);
+  font-family: var(--font-pixel);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* --- TIPOGRAFÍA PIXELADA SIN SUAVIZADO --- */
+.pixel-text {
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+  letter-spacing: 0.02em;
+}
+
+/* --- BORDES 3D BISELADOS ESTILO WINDOWS CLÁSICO --- */
+.win-border-outset {
+  border: 2px solid;
+  border-color: var(--win-white) var(--win-dark-gray) var(--win-dark-gray) var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-light-gray), inset -1px -1px 0 var(--win-black);
+}
+
+.win-border-inset {
+  border: 2px solid;
+  border-color: var(--win-dark-gray) var(--win-white) var(--win-white) var(--win-dark-gray);
+  box-shadow: inset 1px 1px 0 var(--win-black), inset -1px -1px 0 var(--win-light-gray);
+}
+
+/* --- BOTÓN CLÁSICO DE WINDOWS --- */
+.win-button {
+  background: var(--win-gray);
+  border: 2px solid;
+  border-color: var(--win-white) var(--win-dark-gray) var(--win-dark-gray) var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-light-gray), inset -1px -1px 0 var(--win-black);
+  cursor: pointer;
+  padding: 3px 12px;
+  font-size: 16px;
+  line-height: 1.1;
+  user-select: none;
+  transition: background-color 0.1s ease;
+}
+
+.win-button:hover {
+  background: #d4d4d4;
+}
+
+.win-button:active {
+  border-color: var(--win-dark-gray) var(--win-white) var(--win-white) var(--win-dark-gray);
+  box-shadow: inset 1px 1px 0 var(--win-black), inset -1px -1px 0 var(--win-light-gray);
+  background: #b0b0b0;
+}
+
+.win-button:focus-visible {
+  outline: 2px dashed var(--win-black);
+  outline-offset: 2px;
+}
+
+/* --- BOTÓN CON BORDE ARCOÍRIS (igual que los botones TICKETS) --- */
+.win-button.rainbow-outline-button {
+  background:
+    linear-gradient(var(--win-gray), var(--win-gray)) padding-box,
+    linear-gradient(90deg, #f03 0%, #ff8a00 16%, #ffe700 32%, #00d084 48%, #00b5ff 64%, #7a5cff 80%, #ff00b8 100%) border-box;
+  box-shadow: inset 1px 1px 0 var(--win-light-gray), inset -1px -1px 0 var(--win-black), 0 0 0 1px rgba(255, 255, 255, 0.28);
+  border: 2px solid transparent;
+  border-radius: 2px;
+}
+
+.win-button.rainbow-outline-button:hover {
+  background:
+    linear-gradient(#d7d7d7, #d7d7d7) padding-box,
+    linear-gradient(90deg, #f03 0%, #ff8a00 16%, #ffe700 32%, #00d084 48%, #00b5ff 64%, #7a5cff 80%, #ff00b8 100%) border-box;
+}
+
+/* --- PATRÓN AJEDREZADO DE FONDO (.hatched-pattern) --- */
+.hatched-pattern {
+  background-color: silver;
+  background-image:
+    linear-gradient(45deg, gray 25%, transparent 25%),
+    linear-gradient(-45deg, gray 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, gray 75%),
+    linear-gradient(-45deg, transparent 75%, gray 75%);
+  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+  background-size: 4px 4px;
+}
+
+/* --- ESCRITORIO Y FONDO --- */
+.desktop-root {
+  min-height: 100vh;
+  position: relative;
+}
+
+.desktop-wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 115%, #3a8f28 0%, #4da832 34%, transparent 56%),
+    radial-gradient(ellipse at 15% 110%, #2f7d22 0%, transparent 45%),
+    radial-gradient(ellipse at 85% 112%, #47a32f 0%, transparent 48%),
+    linear-gradient(180deg, #1e57c8 0%, #3a7fe6 45%, #84b9ff 76%, #4da832 77%, #2f7d22 100%);
+}
+
+.desktop-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 14px 16px 64px;
+}
+
+/* --- CABECERA Y LOGO STICKER --- */
+.desktop-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.logo-sticker-wrap {
+  display: inline-block;
+}
+
+.logo-sticker {
+  display: inline-block;
+  background: #141414;
+  color: #ffffff;
+  border: 4px solid #ffffff;
+  padding: 4px 22px;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
+}
+
+.header-slogan {
+  color: #e6e6e6;
+  font-size: 16px;
+  margin-top: 8px;
+  text-shadow: 1px 1px 0 #000000;
+}
+
+/* --- ICONOS DEL ESCRITORIO --- */
+.desktop-icons-left {
+  display: none;
+  position: absolute;
+  left: 14px;
+  top: 90px;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 2;
+}
+
+.desktop-cursor-decor {
+  display: none;
+  position: absolute;
+  right: 32px;
+  top: 80px;
+  pointer-events: none;
+}
+
+.desktop-icon-right {
+  display: none;
+  position: absolute;
+  right: 64px;
+  bottom: 96px;
+  z-index: 2;
+}
+
+@media (min-width: 768px) {
+  .desktop-icons-left {
+    display: flex;
+  }
+}
+
+@media (min-width: 1024px) {
+  .desktop-icon-right {
+    display: block;
+  }
+}
+
+@media (min-width: 1280px) {
+  .desktop-cursor-decor {
+    display: block;
+  }
+}
+
+.desktop-icon-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  width: 68px;
+}
+
+.desktop-icon-btn:hover {
+  background: rgba(0, 0, 128, 0.35);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.desktop-icon-btn:focus-visible {
+  background: #000080;
+  outline: 1px dotted #ffffff;
+}
+
+.desktop-icon-label {
+  color: #ffffff;
+  font-size: 14px;
+  text-shadow: 1px 1px 0 #000000;
+  text-align: center;
+  line-height: 1.1;
+}
+
+/* --- LAYOUT PRINCIPAL DE 2 COLUMNAS --- */
+.windows-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1120px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.windows-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 500px;
+}
+
+@media (min-width: 768px) {
+  .windows-grid {
+    padding-left: 76px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .windows-grid {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 22px;
+    padding-left: 84px;
+  }
+}
+
+/* --- VENTANAS WINDOWS --- */
+.win-window {
+  background: var(--win-gray);
+  box-shadow: 4px 4px 0 #000000;
+  width: 100%;
+  transition: transform 0.15s ease;
+}
+
+.win-window.is-hidden {
+  display: none;
+}
+
+.win-window.is-maximized {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  bottom: 46px;
+  width: auto;
+  max-width: none;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+}
+
+.win-window.is-maximized .win-body {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.win-title-bar,
+.win-title-bar-green,
+.win-title-bar-red {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  color: #ffffff;
+  user-select: none;
+}
+
+.win-title-bar {
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+}
+
+.win-title-bar-green {
+  background: linear-gradient(90deg, #008000 0%, #00a000 100%);
+}
+
+.win-title-bar-red {
+  background: linear-gradient(90deg, #8b0000 0%, #b40000 50%, #e10000 100%);
+}
+
+.win-title-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.win-title-controls {
+  display: flex;
+  gap: 3px;
+}
+
+.win-ctrl-btn {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.win-body {
+  padding: 6px;
+}
+
+/* --- VENTANA 1: PERFIL ESTILO MUSIC PLAYER --- */
+.player-inner {
+  background: var(--win-gray);
+  padding: 4px;
+}
+
+.player-top {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.player-cover {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  background: #1a1a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pixel-avatar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1b2845 0%, #274060 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.pixel-avatar-tag {
+  font-size: 12px;
+  color: #90ee90;
+}
+
+.pixel-avatar-initials {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 0.95;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.pixel-avatar-sub {
+  font-size: 12px;
+  color: #ffcc00;
+}
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.player-band-bar {
+  background: #000080;
+  padding: 3px 8px;
+}
+
+.player-band-name {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.player-role-line {
+  color: #202020;
+  font-size: 14px;
+  line-height: 1.1;
+}
+
+.player-volume-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.player-vol-label,
+.player-vol-pct {
+  font-size: 14px;
+  color: #202020;
+}
+
+.player-vol-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.win-mini-btn {
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.player-vol-bar {
+  width: 68px;
+  height: 12px;
+  background: #dfdfdf;
+  position: relative;
+}
+
+.player-vol-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #000080;
+  transition: width 0.2s ease;
+}
+
+.player-actions-row {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.player-ctrl-btn {
+  padding: 3px 10px;
+  font-size: 14px;
+}
+
+.player-heart-btn {
+  margin-left: auto;
+}
+
+.player-heart-btn.liked {
+  color: #cc0000;
+}
+
+.player-lcd {
+  margin-top: 8px;
+  background: #ffffcc;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-lcd-prefix {
+  font-size: 14px;
+  color: #808080;
+}
+
+.player-lcd-title {
+  font-size: 17px;
+  font-weight: 700;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.player-lcd-time {
+  font-size: 14px;
+  color: #808080;
+}
+
+.player-progress-row {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.player-time-label {
+  font-size: 14px;
+  color: #202020;
+}
+
+.player-progress-track {
+  flex: 1;
+  height: 14px;
+  background: #dfdfdf;
+  position: relative;
+  cursor: pointer;
+}
+
+.player-progress-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: #000080;
+  transition: width 0.2s ease;
+}
+
+.player-progress-thumb {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--win-gray);
+  transition: left 0.2s ease;
+}
+
+/* --- VENTANA 2: PROYECTOS ESTILO GIRA [B:] --- */
+.tour-inner {
+  background: var(--win-gray);
+  padding: 2px;
+}
+
+.tour-list {
+  background: #ffffff;
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-color: var(--win-gray) var(--win-dark-gray);
+}
+
+.tour-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.tour-row-alt {
+  background: #e8e8e8;
+}
+
+.tour-row-highlight {
+  background: #d6ead6;
+}
+
+.tour-row:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+.tour-row:hover .tour-venue {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tour-date {
+  width: 68px;
+  flex-shrink: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.tour-city {
+  width: 112px;
+  flex-shrink: 0;
+  font-size: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tour-city.open-modal-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tour-city.open-modal-btn:focus-visible {
+  outline: 1px dotted currentColor;
+  outline-offset: 2px;
+}
+
+.tour-venue {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  color: #606060;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tour-btn {
+  padding: 2px 8px;
+  font-size: 13px;
+  flex-shrink: 0;
+  color: #000000;
+}
+
+.tour-status-done {
+  font-size: 13px;
+  color: #606060;
+  font-weight: 700;
+}
+
+.tour-status-active {
+  font-size: 13px;
+  color: #006400;
+  font-weight: 700;
+}
+
+.tour-footer {
+  text-align: center;
+  padding-top: 6px;
+}
+
+.tour-hint {
+  font-size: 14px;
+  color: #505050;
+}
+
+/* --- VENTANA 3: STACK & PROYECTOS ESTILO MERCHANDISE [A:] --- */
+.merch-inner {
+  padding: 8px;
+}
+
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .merch-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.merch-card {
+  background: var(--win-gray);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  cursor: pointer;
+}
+
+.merch-card:hover {
+  background: #d4d4d4;
+}
+
+.merch-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 3;
+  background: #a80000;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 1px 7px;
+  transform: rotate(-8deg);
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.merch-thumb {
+  background: #ffffff;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+.merch-thumb img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.merch-thumb-icon {
+  background: #141414;
+  color: #ffffff;
+}
+
+.merch-big-glyph {
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffcc00;
+}
+
+.merch-thumb-conic {
+  background: repeating-conic-gradient(from 0deg at 50% 50%, #244f96 0deg 12deg, #4f7bc5 12deg 24deg);
+  color: #ffffff;
+}
+
+.merch-conic-label {
+  font-size: 28px;
+  font-weight: 700;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.merch-question {
+  position: absolute;
+  top: 2px;
+  right: 6px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffcc00;
+  text-shadow: 2px 2px 0 #000000;
+}
+
+.merch-name {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.merch-pill {
+  margin-top: 5px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 4px;
+}
+
+.merch-pill-green {
+  background: #d6ead6;
+  color: #006400;
+}
+
+.merch-pill-blue {
+  background: #dce8ff;
+  color: #000080;
+}
+
+/* --- BOTÓN SYSTEM LOGIN / CONTACTO --- */
+.system-login-btn {
+  background: var(--win-gray);
+  padding: 10px 14px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #000000;
+  width: 100%;
+}
+
+.system-login-btn:hover {
+  background: #d4d4d4;
+}
+
+.system-login-title {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.system-login-sub {
+  font-size: 14px;
+  color: #606060;
+  margin-top: 2px;
+}
+
+/* --- BARRA DE TAREAS WINDOWS XP --- */
+.xp-taskbar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 4px 0 0;
+  gap: 4px;
+  z-index: 100;
+  background: linear-gradient(180deg, #3168d5 0%, #4485e0 3%, #2456c7 6%, #1941a3 50%, #1941a3 94%, #0f2f76 100%);
+  border-top: 1px solid #0f3b9e;
+}
+
+.xp-start-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 14px 0 10px;
+  border: none;
+  border-radius: 0 8px 8px 0;
+  cursor: pointer;
+  color: #ffffff;
+  font-weight: 700;
+  background: linear-gradient(180deg, #3c9a3c 0%, #53bb53 8%, #3c9a3c 18%, #2d8b2d 92%, #1e6b1e 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.xp-start-label {
+  font-size: 17px;
+  font-style: italic;
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.5);
+}
+
+.xp-divider {
+  width: 1px;
+  height: 22px;
+  background: #1a4ab8;
+  box-shadow: 1px 0 0 #5c8ee0;
+  margin: 0 2px;
+}
+
+.xp-quick-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 3px;
+  border: 1px solid #1a4ab8;
+  background: linear-gradient(180deg, #3c7fdb 0%, #2968c8 50%, #2259b8 100%);
+  cursor: pointer;
+}
+
+.xp-tasks-wrap {
+  flex: 1;
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.xp-task-tab {
+  height: 24px;
+  padding: 0 10px;
+  min-width: 90px;
+  max-width: 165px;
+  display: flex;
+  align-items: center;
+  border-radius: 3px;
+  border: 1px solid #1a4ab8;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(180deg, #2968c8 0%, #1d4fa3 100%);
+}
+
+.xp-task-tab.active {
+  background: linear-gradient(180deg, #1b4b9c 0%, #163d80 100%);
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+.xp-tray {
+  height: 24px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: 15px;
+  background: linear-gradient(180deg, #1a5ab8 0%, #1248a0 50%, #0d3d8c 100%);
+  border-left: 2px solid #0b3280;
+  box-shadow: inset 1px 0 0 #3c7fdb;
+}
+
+/* --- MENÚ START --- */
+.start-menu {
+  display: none;
+  position: fixed;
+  bottom: 34px;
+  left: 4px;
+  width: 245px;
+  background: var(--win-gray);
+  z-index: 110;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+.start-menu.open {
+  display: block;
+}
+
+.start-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  color: #ffffff;
+  background: linear-gradient(90deg, #000080 0%, #1084d0 100%);
+}
+
+.start-avatar {
+  width: 34px;
+  height: 34px;
+  background: #ffffff;
+  color: #000080;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffcc00;
+}
+
+.start-user-name {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.start-user-role {
+  font-size: 13px;
+  color: #dfdfdf;
+}
+
+.start-menu-body {
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.start-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 6px 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.start-item:hover {
+  background: #000080;
+  color: #ffffff;
+}
+
+.start-sep {
+  border: none;
+  border-top: 1px solid #808080;
+  border-bottom: 1px solid #ffffff;
+  margin: 4px 0;
+}
+
+/* --- MODALES RETRO --- */
+.win-modal-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.win-modal-backdrop.open {
+  display: flex;
+}
+
+.win-modal-box {
+  background: var(--win-gray);
+  width: 100%;
+  max-width: 540px;
+  box-shadow: 6px 6px 0 #000000;
+}
+
+.win-modal-small {
+  max-width: 440px;
+}
+
+.win-modal-content {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.win-modal-preview {
+  background: #ffffff;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 180px;
+}
+
+.win-modal-preview img {
+  max-height: 155px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.win-modal-heading {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.win-modal-cat {
+  font-size: 14px;
+  color: #000080;
+}
+
+.win-modal-scroll {
+  background: #ffffff;
+  padding: 10px;
+  max-height: 190px;
+  overflow-y: auto;
+  scrollbar-color: var(--win-gray) var(--win-dark-gray);
+}
+
+.win-modal-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #000080;
+  margin-top: 6px;
+}
+
+.win-modal-label:first-child {
+  margin-top: 0;
+}
+
+.win-modal-text {
+  font-size: 15px;
+  line-height: 1.25;
+  color: #202020;
+  margin-bottom: 6px;
+}
+
+.win-modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.win-tag {
+  background: #dfdfdf;
+  padding: 2px 8px;
+  font-size: 13px;
+}
+
+.win-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.win-notice-yellow {
+  background: #ffffcc;
+  padding: 8px 10px;
+  font-size: 15px;
+  color: #000080;
+  font-weight: 700;
+}
+
+.win-contact-box {
+  background: #ffffff;
+  padding: 10px;
+}
+
+.win-email-big {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 6px 0 10px;
+}
+
+.win-links-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.win-link-full {
+  display: block;
+  text-align: center;
+}
+
+/* --- TOAST RETRO --- */
+.win-toast {
+  position: fixed;
+  bottom: 44px;
+  right: 16px;
+  background: #ffffcc;
+  color: #000000;
+  padding: 6px 14px;
+  font-size: 16px;
+  z-index: 250;
+  box-shadow: 4px 4px 0 #000000;
+  display: none;
+}
+
+.win-toast.show {
+  display: block;
+}
+
+/* --- SCROLLBARS CLÁSICOS WINDOWS 95/98 --- */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--win-gray);
+  border: 1px solid var(--win-dark-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--win-gray);
+  border: 2px solid;
+  border-color: var(--win-white) var(--win-dark-gray) var(--win-dark-gray) var(--win-white);
+}
+
+::-webkit-scrollbar-button {
+  background: var(--win-gray);
+  border: 2px solid;
+  border-color: var(--win-white) var(--win-dark-gray) var(--win-dark-gray) var(--win-white);
+}
+
+@media (max-width: 520px) {
+  .tour-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    align-items: center;
+  }
+
+  .tour-date,
+  .tour-city,
+  .tour-venue {
+    grid-column: 1;
+    width: auto;
+  }
+
+  .tour-venue {
+    white-space: normal;
+  }
+
+  .tour-btn,
+  .tour-status-done,
+  .tour-status-active {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    justify-self: end;
+  }
+
+  .xp-taskbar {
+    gap: 2px;
+  }
+
+  .xp-start-btn {
+    gap: 4px;
+    padding: 0 7px;
+    flex-shrink: 0;
+  }
+
+  .xp-divider {
+    margin: 0;
+  }
+
+  .xp-quick-btn {
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+
+  .xp-tasks-wrap {
+    gap: 2px;
+  }
+
+  .xp-task-tab {
+    min-width: 38px;
+    max-width: none;
+    flex: 1 1 0;
+    padding: 0 4px;
+  }
+
+  .xp-task-tab span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .xp-tray {
+    padding: 0 6px;
+    flex-shrink: 0;
+  }
+}

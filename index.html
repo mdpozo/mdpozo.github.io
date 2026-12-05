@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,608 +9,635 @@
   <!-- ====================================================================
        SEO Y METADATOS TÉCNICOS
        ==================================================================== -->
-  <title>Manu (devManuD) — Diseñador Gráfico &amp; Desarrollador Multiplataforma (DAM)</title>
-  <meta name="description" content="Portfolio de Manu (devManuD). Perfil híbrido: Titulado en Imagen &amp; Diseño Gráfico y estudiante de 2º DAM en Cáceres. Especialista en UI/UX, TypeScript, Kotlin, Java y arquitecturas limpias.">
-  <meta name="keywords" content="Desarrollador Multiplataforma, DAM, Diseño Gráfico, UI/UX, Cáceres, FCT, Frontend, TypeScript, Kotlin, Jetpack Compose, JavaFX, devManuD">
-  <meta name="author" content="Manuel Pozo (@mdpozo)">
+  <title>Manuel Delgado (devManuD) — Diseño UI &amp; Desarrollo Multiplataforma</title>
+  <meta name="description"
+    content="Portfolio de Manuel Delgado (devManuD). Estudiante de DAM con formación en Sistemas Microinformáticos y Redes e Imagen. Diseño UI, desarrollo multiplataforma y soporte técnico en Cáceres.">
+  <meta name="keywords"
+    content="Manuel Delgado, DAM, Diseño UI, Imagen, Sistemas Microinformáticos y Redes, Cáceres, FCT, TypeScript, Kotlin, JavaFX, devManuD">
+  <meta name="author" content="Manuel Delgado (@mdpozo)">
   <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#245EDC">
   <link rel="canonical" href="https://mdpozo.github.io/">
 
   <!-- Open Graph / Redes Sociales -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mdpozo.github.io/">
-  <meta property="og:title" content="Manu (devManuD) — Diseño Gráfico &amp; Desarrollo DAM">
-  <meta property="og:description" content="Diseño con criterio visual. Desarrollo con arquitectura limpia. Perfil híbrido preparado para agencias digitales y consultoras tecnológicas. Disponible para FCT en Cáceres o Remoto.">
+  <meta property="og:title" content="Manuel Delgado (devManuD) — Diseño UI &amp; Desarrollo DAM">
+  <meta property="og:description"
+    content="Perfil híbrido en Cáceres: Desarrollo Multiplataforma, diseño UI, imagen y sistemas. Disponible para FCT presencial o remoto.">
   <meta property="og:image" content="https://mdpozo.github.io/assets/img/og-preview.svg">
   <meta property="og:locale" content="es_ES">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Manu (devManuD) — Diseño Gráfico &amp; Desarrollo Multiplataforma">
-  <meta name="twitter:description" content="Perfil híbrido en Cáceres: Imagen &amp; Diseño Gráfico + 2º DAM. Explora mis proyectos en TypeScript, JavaFX y Flutter.">
+  <meta name="twitter:title" content="Manuel Delgado (devManuD) — Diseño UI &amp; Desarrollo Multiplataforma">
+  <meta name="twitter:description"
+    content="Perfil híbrido en Cáceres: DAM, diseño UI, imagen y sistemas. Explora mis proyectos en TypeScript, JavaFX y Flutter.">
   <meta name="twitter:image" content="https://mdpozo.github.io/assets/img/og-preview.svg">
 
   <!-- Favicon SVG -->
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 
-  <!-- Google Fonts: Combinación editorial (Space Grotesk + Instrument Serif + Inter + JetBrains Mono) -->
+  <!-- Fuente pixel retro VT323 (misma estética que la web de referencia) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
 
-  <!-- Hoja de estilos principal -->
-  <link rel="stylesheet" href="css/styles.css">
-
-  <!-- Script inline para prevenir destello de tema (Anti-FOUT) -->
-  <script>
-    (function() {
-      const theme = localStorage.getItem('theme') || 'light';
-      document.documentElement.setAttribute('data-theme', theme);
-    })();
-  </script>
+  <!-- Hoja de estilos retro Windows 95/98/XP -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+  <!-- Contenedor raíz del escritorio virtual -->
+  <div class="desktop-root">
+    <!-- Fondo de escritorio estilo Windows clásico -->
+    <div class="desktop-wallpaper" aria-hidden="true"></div>
 
-  <!-- ====================================================================
-       1. CABECERA EDITORIAL (STICKY CON FILETE INFERIOR)
-       ==================================================================== -->
-  <header class="navbar" id="top">
-    <div class="container navbar-inner">
-      <a href="#top" class="nav-brand" aria-label="Ir al inicio de devManuD">
-        <span class="brand-name">devManuD<span class="brand-dot">.</span></span>
-        <span class="brand-loc">Cáceres, ES</span>
-      </a>
-
-      <nav aria-label="Navegación principal">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-          <li><a href="#perfil-hibrido" class="nav-link">Enfoque</a></li>
-          <li><a href="#stack" class="nav-link">Capacidades</a></li>
-          <li><a href="#contacto" class="nav-link">Contacto</a></li>
-        </ul>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema claro u oscuro" title="Cambiar tema">
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
-
-        <a href="assets/cv/CV_Manuel_Pozo_DAM.pdf" download="CV_Manuel_Pozo_DAM.pdf" class="btn-cv" aria-label="Descargar currículum en formato PDF">
-          <span>CV (PDF)</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/>
-          </svg>
-        </a>
-
-        <button class="mobile-toggle" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="navLinks">
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main>
-    <!-- ====================================================================
-         2. HERO ASIMÉTRICO (RETÍCULA EDITORIAL DE 12 COLUMNAS)
-         ==================================================================== -->
-    <section class="hero" id="hero">
-      <div class="container">
-        <div class="hero-meta-bar">
-          <span class="meta-item">
-            <span class="status-dot" aria-hidden="true"></span>
-            Disponible para prácticas FCT (2º DAM)
-          </span>
-          <span class="meta-item mono">MANUEL POZO / PORTFOLIO 2026</span>
-        </div>
-
-        <div class="hero-grid">
-          <div class="hero-main">
-            <h1 class="hero-title">
-              Diseño con criterio visual.<br>
-              Desarrollo con <em class="serif-accent">arquitectura</em> limpia.
-            </h1>
+    <div class="desktop-content">
+      <!-- ==================================================================
+           CABECERA: Logo estilo sticker pixelado + eslogan
+           ================================================================== -->
+      <header class="desktop-header">
+        <div class="logo-sticker-wrap">
+          <div class="logo-sticker" aria-label="devManuD">
+            <span>devManuD</span>
           </div>
-
-          <aside class="hero-aside">
-            <p class="hero-subtitle">
-              Titulado en <strong>Imagen y Diseño Gráfico</strong> cursando <strong>2º de Desarrollo de Aplicaciones Multiplataforma (DAM)</strong>. Uno la dirección de arte y la usabilidad con código modular para web, móvil y escritorio.
-            </p>
-            <div class="hero-actions">
-              <a href="#proyectos" class="btn btn-primary">
-                <span>Explorar proyectos</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14m-6-6l6 6-6 6"/>
-                </svg>
-              </a>
-              <a href="https://github.com/mdpozo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-                <span>GitHub (@mdpozo)</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 17L17 7M7 7h10v10"/>
-                </svg>
-              </a>
-            </div>
-          </aside>
-        </div>
-
-        <!-- Franja de 3 disciplinas separadas por filetes -->
-        <div class="hero-disciplines">
-          <div class="discipline-col">
-            <span class="discipline-num mono">01</span>
-            <h2 class="discipline-title">Diseño &amp; Producto</h2>
-            <p class="discipline-desc">Jerarquía visual, sistemas de diseño, identidad de marca y accesibilidad real.</p>
-          </div>
-          <div class="discipline-col">
-            <span class="discipline-num mono">02</span>
-            <h2 class="discipline-title">Frontend Web</h2>
-            <p class="discipline-desc">TypeScript, React, HTML5 semántico, maquetación CSS precisa y optimización WPO.</p>
-          </div>
-          <div class="discipline-col">
-            <span class="discipline-num mono">03</span>
-            <h2 class="discipline-title">Multiplataforma</h2>
-            <p class="discipline-desc">Kotlin (Jetpack Compose), Flutter, JavaFX, Python/Odoo y patrones MVC/MVVM.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         3. SECCIÓN PROYECTOS (PORTFOLIO SELECCIONADO)
-         ==================================================================== -->
-    <section class="projects-section" id="proyectos">
-      <div class="container">
-        <div class="section-top">
-          <div class="section-heading-group">
-            <span class="section-index mono">01 / TRABAJO SELECCIONADO</span>
-            <h2 class="section-title">Proyectos</h2>
-          </div>
-
-          <!-- Filtros tipográficos con línea inferior -->
-          <div class="filter-bar" role="tablist" aria-label="Filtrar proyectos por categoría">
-            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todos <span class="mono">(4)</span></button>
-            <button class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend &amp; UI</button>
-            <button class="filter-btn" data-filter="multiplataforma" role="tab" aria-selected="false">Multiplataforma</button>
-          </div>
-        </div>
-
-        <!-- Rejilla asimétrica: El primer proyecto ocupa el ancho completo; los siguientes en cuadrícula editorial -->
-        <div class="projects-layout">
-          <!-- PROYECTO 01: QUESTFIT (DESTACADO HORIZONTAL) -->
-          <article class="project-card project-featured" data-category="frontend multiplataforma">
-            <div class="project-media">
-              <img src="assets/img/proyecto-questfit.svg" alt="Interfaz de la aplicación QuestFit" class="project-img" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-number mono">01 — DESTACADO</span>
-                <span class="project-scope mono">Mobile &amp; Web</span>
-              </div>
-              <h3 class="project-title">QuestFit</h3>
-              <p class="project-desc">
-                Aplicación híbrida de fitness que transforma entrenamientos en misiones de rol (RPG), con puntos de experiencia (EXP), radar de atributos físicos y feedback háptico nativo en Android.
-              </p>
-              <div class="project-tags">
-                <span class="tag">TypeScript</span>
-                <span class="tag">React 19</span>
-                <span class="tag">Tailwind v4</span>
-                <span class="tag">Capacitor</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-link open-modal-btn" data-project="questfit" aria-label="Ver detalles técnicos de QuestFit">
-                  <span>Ficha técnica</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-                </button>
-                <div class="project-ext-links">
-                  <a href="https://github.com/mdpozo/Gremio" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="Repositorio GitHub de QuestFit">
-                    GitHub
-                  </a>
-                  <a href="https://github.com/mdpozo/Gremio/releases" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="Releases de QuestFit">
-                    Releases
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROYECTO 02: A PUNTO (TODOLIST) -->
-          <article class="project-card" data-category="multiplataforma">
-            <div class="project-media">
-              <img src="assets/img/proyecto-todolist.svg" alt="Interfaz de la aplicación A Punto ToDoList" class="project-img" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-number mono">02</span>
-                <span class="project-scope mono">Flutter · OAuth2</span>
-              </div>
-              <h3 class="project-title">A Punto (ToDoList)</h3>
-              <p class="project-desc">
-                Gestor de tareas y productividad multiplataforma con sincronización en la nube mediante Google Calendar API, badges de prioridad y persistencia local reactiva.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Dart</span>
-                <span class="tag">Material 3</span>
-                <span class="tag">Google Calendar</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-link open-modal-btn" data-project="todolist" aria-label="Ver detalles de arquitectura de ToDoList">
-                  <span>Ficha técnica</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-                </button>
-                <div class="project-ext-links">
-                  <a href="https://github.com/mdpozo/a-punto-task-manager" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="Código de ToDoList en GitHub">
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROYECTO 03: ALQUILER DE PATINETES -->
-          <article class="project-card" data-category="multiplataforma">
-            <div class="project-media">
-              <img src="assets/img/proyecto-patinetes.svg" alt="Dashboard JavaFX Alquiler de Patinetes" class="project-img" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-number mono">03</span>
-                <span class="project-scope mono">Desktop · MVC + DAO</span>
-              </div>
-              <h3 class="project-title">Alquiler de Patinetes</h3>
-              <p class="project-desc">
-                Suite de escritorio para gestión y telemetría de una flota de patinetes eléctricos, con cálculo de tarifas en tiempo real, control de incidencias y arquitectura modular en JavaFX.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Java 21</span>
-                <span class="tag">JavaFX</span>
-                <span class="tag">Patrón MVC</span>
-                <span class="tag">Patrón DAO</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-link open-modal-btn" data-project="patinetes" aria-label="Ver detalles técnicos de Alquiler de Patinetes">
-                  <span>Ficha técnica</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-                </button>
-                <div class="project-ext-links">
-                  <a href="https://github.com/mdpozo/alquiler-patinetes-javafx" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="Repositorio en GitHub">
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROYECTO 04: MERCATOWEB -->
-          <article class="project-card" data-category="frontend">
-            <div class="project-media">
-              <img src="assets/img/proyecto-mercatoweb.svg" alt="Diseño responsive de MercatoWeb" class="project-img" loading="lazy">
-            </div>
-            <div class="project-body">
-              <div class="project-meta-row">
-                <span class="project-number mono">04</span>
-                <span class="project-scope mono">Web · WPO &amp; Grid</span>
-              </div>
-              <h3 class="project-title">MercatoWeb</h3>
-              <p class="project-desc">
-                Catálogo comercial construido con foco en velocidad de carga y maquetación responsiva sin frameworks externos, aplicando CSS Grid, Flexbox y HTML5 semántico.
-              </p>
-              <div class="project-tags">
-                <span class="tag">HTML5</span>
-                <span class="tag">CSS3 Grid</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">WPO / SEO</span>
-              </div>
-              <div class="project-footer">
-                <button class="btn-link open-modal-btn" data-project="mercatoweb" aria-label="Ver detalles de diseño de MercatoWeb">
-                  <span>Ficha técnica</span>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-                </button>
-                <div class="project-ext-links">
-                  <a href="https://github.com/mdpozo/MercatoWeb" target="_blank" rel="noopener noreferrer" class="ext-link" aria-label="Código de MercatoWeb en GitHub">
-                    GitHub
-                  </a>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         4. SECCIÓN "EL PUENTE DISEÑO + CÓDIGO" (MAQUETACIÓN EDITORIAL ASIMÉTRICA)
-         ==================================================================== -->
-    <section class="bridge-section" id="perfil-hibrido">
-      <div class="container">
-        <div class="bridge-layout">
-          <div class="bridge-sticky">
-            <span class="section-index mono">02 / PERFIL HÍBRIDO</span>
-            <h2 class="section-title">El puente entre diseño y código</h2>
-            <p class="section-desc">
-              Donde el diseño suele desconocer las restricciones técnicas y la programación descuida la tipografía o la jerarquía, mi perfil aporta criterio unificado desde el primer boceto hasta producción.
-            </p>
-          </div>
-
-          <div class="bridge-rows">
-            <article class="bridge-row">
-              <div class="bridge-row-head">
-                <span class="mono bridge-idx">A /</span>
-                <h3>Visión UI/UX, Branding y Conversión</h3>
-              </div>
-              <p class="bridge-row-lead">
-                Mi titulación en Imagen y Diseño Gráfico permite construir interfaces que comunican identidad de marca y dirigen la atención del usuario sin ruido visual.
-              </p>
-              <dl class="bridge-dl">
-                <div class="bridge-dl-item">
-                  <dt>Sistemas de Diseño</dt>
-                  <dd>Escalas tipográficas, tokens de color contrastados y rejillas consistentes.</dd>
-                </div>
-                <div class="bridge-dl-item">
-                  <dt>Herramientas de Estudio</dt>
-                  <dd>Figma (Auto-layout), Illustrator, Photoshop e InDesign para activos vectoriales.</dd>
-                </div>
-                <div class="bridge-dl-item">
-                  <dt>WPO &amp; SEO Técnico</dt>
-                  <dd>Optimización de recursos (SVG, WebP) y HTML semántico para carga instantánea.</dd>
-                </div>
-              </dl>
-            </article>
-
-            <article class="bridge-row">
-              <div class="bridge-row-head">
-                <span class="mono bridge-idx">B /</span>
-                <h3>Ingeniería Multiplataforma &amp; Arquitectura</h3>
-              </div>
-              <p class="bridge-row-lead">
-                La formación en 2º de DAM me da las herramientas para llevar los prototipos a software real, desacoplado y mantenible por cualquier equipo.
-              </p>
-              <dl class="bridge-dl">
-                <div class="bridge-dl-item">
-                  <dt>Patrones de Diseño</dt>
-                  <dd>Implementación de MVVM, MVC y capas de acceso a datos DAO / Repository.</dd>
-                </div>
-                <div class="bridge-dl-item">
-                  <dt>Entornos Multiplataforma</dt>
-                  <dd>Móvil con Kotlin/Compose y Capacitor, escritorio en JavaFX y ERP en Python/Odoo.</dd>
-                </div>
-                <div class="bridge-dl-item">
-                  <dt>Flujo de Trabajo</dt>
-                  <dd>Componentización reutilizable, Git, Conventional Commits y despliegue continuo.</dd>
-                </div>
-              </dl>
-            </article>
-
-            <aside class="bridge-callout">
-              <p>
-                <strong>Impacto directo en agencia o consultora:</strong> menos fricción entre diseño y desarrollo, menor tiempo de entrega y fidelidad exacta al diseño aprobado, tanto en Cáceres presencial como en remoto.
-              </p>
-              <a href="#contacto" class="btn-link">
-                <span>Hablemos de mi incorporación</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
-              </a>
-            </aside>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         5. STACK TECNOLÓGICO (MATRIZ TIPOGRÁFICA SIN TARJETAS GENÉRICAS)
-         ==================================================================== -->
-    <section class="stack-section" id="stack">
-      <div class="container">
-        <div class="section-top">
-          <div class="section-heading-group">
-            <span class="section-index mono">03 / TOOLKIT</span>
-            <h2 class="section-title">Capacidades &amp; Stack</h2>
-          </div>
-          <p class="section-desc stack-intro">
-            Herramientas y lenguajes que utilizo en proyectos reales para diseñar interfaces y construir software estructurado.
+          <p class="header-slogan pixel-text">
+            "Interfaces con criterio visual. Software útil, claro y bien construido."
           </p>
         </div>
+      </header>
 
-        <div class="stack-matrix">
-          <div class="stack-col">
-            <div class="stack-col-head">
-              <span class="mono stack-num">01</span>
-              <h3 class="stack-col-title">Diseño &amp; Prototipado</h3>
-            </div>
-            <ul class="stack-list">
-              <li>
-                <strong>Figma</strong>
-                <span>Auto-layout, componentes y design tokens</span>
-              </li>
-              <li>
-                <strong>Sistemas de Diseño</strong>
-                <span>Documentación visual, contraste y accesibilidad</span>
-              </li>
-              <li>
-                <strong>Adobe Illustrator &amp; Photoshop</strong>
-                <span>Identidad visual, SVG y tratamiento gráfico</span>
-              </li>
-              <li>
-                <strong>Adobe InDesign</strong>
-                <span>Composición editorial y retículas tipográficas</span>
-              </li>
-            </ul>
-          </div>
+      <!-- ==================================================================
+           ICONOS DE ESCRITORIO (IZQUIERDA)
+           ================================================================== -->
+      <nav class="desktop-icons-left" aria-label="Accesos directos del escritorio">
+        <button type="button" class="desktop-icon-btn" id="iconAbout" title="Sobre mí y perfil híbrido">
+          <span class="desktop-icon-svg">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect x="4" y="4" width="24" height="18" fill="#c0c0c0" stroke="#808080" stroke-width="1"></rect>
+              <rect x="6" y="6" width="20" height="12" fill="#008080"></rect>
+              <rect x="10" y="22" width="12" height="2" fill="#808080"></rect>
+              <rect x="8" y="24" width="16" height="4" fill="#c0c0c0" stroke="#808080" stroke-width="0.5"></rect>
+            </svg>
+          </span>
+          <span class="desktop-icon-label pixel-text">Mi PC (Sobre mí)</span>
+        </button>
 
-          <div class="stack-col">
-            <div class="stack-col-head">
-              <span class="mono stack-num">02</span>
-              <h3 class="stack-col-title">Frontend &amp; Web</h3>
-            </div>
-            <ul class="stack-list">
-              <li>
-                <strong>TypeScript &amp; JavaScript</strong>
-                <span>Tipado estricto, DOM y lógica modular ES6+</span>
-              </li>
-              <li>
-                <strong>React 19</strong>
-                <span>Interfaces basadas en componentes y Context API</span>
-              </li>
-              <li>
-                <strong>HTML5 &amp; CSS3</strong>
-                <span>Semántica, CSS Grid, Flexbox y custom properties</span>
-              </li>
-              <li>
-                <strong>WPO &amp; SEO Técnico</strong>
-                <span>Rendimiento, carga crítica y Open Graph</span>
-              </li>
-            </ul>
-          </div>
+        <a href="https://github.com/mdpozo" target="_blank" rel="noopener noreferrer" class="desktop-icon-btn"
+          title="GitHub @mdpozo">
+          <span class="desktop-icon-svg">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <circle cx="16" cy="16" r="14" fill="#4169e1" stroke="#000080" stroke-width="1"></circle>
+              <ellipse cx="16" cy="16" rx="6" ry="14" fill="none" stroke="#90ee90" stroke-width="1"></ellipse>
+              <path d="M2 16H30" stroke="#90ee90" stroke-width="1"></path>
+              <path d="M4 10H28" stroke="#90ee90" stroke-width="0.5"></path>
+              <path d="M4 22H28" stroke="#90ee90" stroke-width="0.5"></path>
+            </svg>
+          </span>
+          <span class="desktop-icon-label pixel-text">GitHub</span>
+        </a>
 
-          <div class="stack-col">
-            <div class="stack-col-head">
-              <span class="mono stack-num">03</span>
-              <h3 class="stack-col-title">Multiplataforma &amp; Datos</h3>
-            </div>
-            <ul class="stack-list">
-              <li>
-                <strong>Kotlin &amp; Jetpack Compose</strong>
-                <span>Android nativo con Material Design 3</span>
-              </li>
-              <li>
-                <strong>Java 21 &amp; JavaFX</strong>
-                <span>Aplicaciones de escritorio bajo MVC y DAO</span>
-              </li>
-              <li>
-                <strong>Flutter &amp; Dart</strong>
-                <span>Apps multiplataforma e integración OAuth2</span>
-              </li>
-              <li>
-                <strong>Python (Odoo), SQL &amp; Git</strong>
-                <span>Módulos ERP, PostgreSQL y control de versiones</span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        <a href="https://www.linkedin.com/in/manu-dev-dam" target="_blank" rel="noopener noreferrer"
+          class="desktop-icon-btn" title="LinkedIn /in/manu-dev-dam">
+          <span class="desktop-icon-svg">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <path d="M2 8L6 4H14L16 8H30V28H2V8Z" fill="#ffc107" stroke="#b8860b" stroke-width="1"></path>
+              <path d="M2 8H30V12H2V8Z" fill="#ffdb58"></path>
+            </svg>
+          </span>
+          <span class="desktop-icon-label pixel-text">LinkedIn</span>
+        </a>
+
+        <button type="button" class="desktop-icon-btn" id="iconRecycle" title="Papelera de bugs">
+          <span class="desktop-icon-svg">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <path d="M8 10H24V28C24 29 23 30 22 30H10C9 30 8 29 8 28V10Z" fill="#808080" stroke="#404040"
+                stroke-width="1"></path>
+              <rect x="6" y="6" width="20" height="4" fill="#a0a0a0" stroke="#404040" stroke-width="1"></rect>
+              <rect x="12" y="2" width="8" height="4" fill="#808080" stroke="#404040" stroke-width="1"></rect>
+              <line x1="12" y1="14" x2="12" y2="26" stroke="#606060" stroke-width="1"></line>
+              <line x1="16" y1="14" x2="16" y2="26" stroke="#606060" stroke-width="1"></line>
+              <line x1="20" y1="14" x2="20" y2="26" stroke="#606060" stroke-width="1"></line>
+            </svg>
+          </span>
+          <span class="desktop-icon-label pixel-text">Papelera</span>
+        </button>
+
+        <a href="assets/cv/CV_Manuel_Delgado_DAM.pdf" download="CV_Manuel_Delgado_DAM.pdf" class="desktop-icon-btn"
+          title="Descargar CV en PDF">
+          <span class="desktop-icon-svg">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect x="5" y="3" width="22" height="26" fill="#ffffff" stroke="#404040" stroke-width="1.5"></rect>
+              <rect x="5" y="3" width="22" height="6" fill="#cc0000"></rect>
+              <line x1="9" y1="14" x2="23" y2="14" stroke="#000080" stroke-width="1.5"></line>
+              <line x1="9" y1="19" x2="23" y2="19" stroke="#808080" stroke-width="1.5"></line>
+              <line x1="9" y1="24" x2="18" y2="24" stroke="#808080" stroke-width="1.5"></line>
+            </svg>
+          </span>
+          <span class="desktop-icon-label pixel-text">CV.pdf</span>
+        </a>
+      </nav>
+
+      <!-- Cursor pixel decorativo arriba a la derecha -->
+      <div class="desktop-cursor-decor" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="24" height="24">
+          <path d="M4 2L4 26L10 20L14 28L18 26L14 18L22 18L4 2Z" fill="white" stroke="black" stroke-width="1.5"></path>
+        </svg>
       </div>
-    </section>
 
-    <!-- ====================================================================
-         6. CONTACTO DIRECTO (DISPOSICIÓN EN DOS COLUMNAS CON FILETE)
-         ==================================================================== -->
-    <section class="contact-section" id="contacto">
-      <div class="container">
-        <div class="contact-grid">
-          <div class="contact-lead">
-            <span class="section-index mono">04 / CONTACTO</span>
-            <h2 class="contact-title">¿Buscando perfil híbrido para prácticas FCT?</h2>
-            <p class="contact-desc">
-              Disponible para incorporarme a agencias de diseño, estudios digitales y consultoras tecnológicas en <strong>Cáceres</strong> o en modalidad <strong>remota</strong>.
-            </p>
-          </div>
+      <!-- Icono save.exe abajo a la derecha (copia el email al portapapeles) -->
+      <div class="desktop-icon-right">
+        <button type="button" class="desktop-icon-btn" id="iconSaveEmail" title="Copiar email mdpozo04@gmail.com">
+          <span class="desktop-icon-svg">
+            <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+              <rect x="3" y="3" width="26" height="26" fill="#3b82f6" stroke="#1e3a8a" stroke-width="1"></rect>
+              <rect x="8" y="3" width="12" height="10" fill="#c0c0c0" stroke="#808080" stroke-width="0.5"></rect>
+              <rect x="10" y="5" width="8" height="6" fill="#808080"></rect>
+              <rect x="7" y="17" width="18" height="12" fill="#f5f5f5" stroke="#808080" stroke-width="0.5"></rect>
+              <rect x="15" y="3" width="3" height="8" fill="#1e3a8a"></rect>
+            </svg>
+          </span>
+          <span class="desktop-icon-label pixel-text">save.exe</span>
+        </button>
+      </div>
 
-          <div class="contact-panel">
-            <div class="contact-block">
-              <span class="contact-label mono">CORREO ELECTRÓNICO</span>
-              <p class="contact-email-display">mdpozo04@gmail.com</p>
-              <div class="contact-buttons">
-                <button class="btn btn-primary" id="copyEmailBtn" aria-label="Copiar correo electrónico al portapapeles">
-                  Copiar email
-                </button>
-                <a href="mailto:mdpozo04@gmail.com?subject=Prácticas%20FCT%20DAM%20-%20Contacto%20Portfolio" class="btn btn-ghost">
-                  Abrir cliente de correo
-                </a>
+      <!-- ==================================================================
+           CONTENIDO PRINCIPAL: GRID DE 2 COLUMNAS CON VENTANAS CLÁSICAS
+           ================================================================== -->
+      <main class="windows-grid">
+        <!-- COLUMNA IZQUIERDA -->
+        <div class="windows-col">
+
+          <!-- VENTANA 1: PERFIL HÍBRIDO (ESTILO MUSIC PLAYER CON BARRA VERDE) -->
+          <section class="win-window win-border-outset" id="win-profile" data-window="profile" role="dialog"
+            aria-label="devManuD - Perfil Híbrido">
+            <div class="win-title-bar-green">
+              <span class="win-title-text pixel-text">devManuD - Perfil [C:]</span>
+              <div class="win-title-controls">
+                <button type="button" class="win-button win-ctrl-btn" data-action="minimize" data-target="profile"
+                  aria-label="Minimizar ventana" title="Minimizar">_</button>
+                <button type="button" class="win-button win-ctrl-btn" data-action="maximize" data-target="profile"
+                  aria-label="Maximizar ventana" title="Maximizar">□</button>
+                <button type="button" class="win-button win-ctrl-btn" data-action="close" data-target="profile"
+                  aria-label="Cerrar ventana" title="Cerrar">×</button>
               </div>
             </div>
 
-            <div class="contact-block contact-block-links">
-              <span class="contact-label mono">PERFILES PROFESIONALES</span>
-              <ul class="contact-links-list">
-                <li>
-                  <a href="https://github.com/mdpozo" target="_blank" rel="noopener noreferrer" aria-label="Perfil de GitHub de Manuel Pozo">
-                    <span>GitHub — @mdpozo</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                </li>
-                <li>
-                  <a href="https://www.linkedin.com/in/manu-dev-dam" target="_blank" rel="noopener noreferrer" aria-label="Perfil de LinkedIn de Manu">
-                    <span>LinkedIn — /in/manu-dev-dam</span>
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+            <div class="win-body">
+              <div class="player-inner">
+                <div class="player-top">
+                  <!-- Avatar / Badge pixelado -->
+                  <div class="win-border-inset player-cover" aria-hidden="true">
+                    <div class="pixel-avatar">
+                      <span class="pixel-avatar-tag pixel-text">2º DAM</span>
+                      <span class="pixel-avatar-initials pixel-text">MD</span>
+                      <span class="pixel-avatar-sub pixel-text">UI/UX</span>
+                    </div>
+                  </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <p class="footer-copy">
-        © 2026 Manuel Pozo (devManuD) — Cáceres, Extremadura
-      </p>
-      <p class="footer-meta mono">
-        HTML5 · CSS3 · Vanilla JS · GitHub Pages
-      </p>
+                  <!-- Info principal y controles estilo reproductor -->
+                  <div class="player-info">
+                    <div class="win-border-inset player-band-bar">
+                      <span class="pixel-text player-band-name">MANUEL DELGADO · CÁCERES, ES</span>
+                    </div>
+
+                    <div class="player-role-line pixel-text">MAQUETADOR Y DISEÑADOR GRÁFICO · ESTUDIANTE DAM</div>
+
+                    <div class="player-volume-row">
+                      <span class="pixel-text player-vol-label">FCT:</span>
+                      <div class="player-vol-controls">
+                        <button type="button" class="win-button win-mini-btn" id="prevSlideBtn"
+                          aria-label="Dato anterior">◀</button>
+                        <div class="win-border-inset player-vol-bar">
+                          <div class="player-vol-fill" id="profileBarFill" style="width: 100%"></div>
+                        </div>
+                        <button type="button" class="win-button win-mini-btn" id="nextSlideBtn"
+                          aria-label="Siguiente dato">▶</button>
+                      </div>
+                      <span class="pixel-text player-vol-pct" id="profilePct">100%</span>
+                    </div>
+
+                    <div class="player-actions-row">
+                      <button type="button" class="win-button player-ctrl-btn" id="prevTrackBtn"
+                        title="Anterior especialidad" aria-label="Anterior especialidad">⏮</button>
+                      <button type="button" class="win-button player-ctrl-btn" id="playToggleBtn"
+                        title="Pausar/Reanudar rotación" aria-label="Pausar o reanudar rotación">▶</button>
+                      <button type="button" class="win-button player-ctrl-btn" id="nextTrackBtn"
+                        title="Siguiente especialidad" aria-label="Siguiente especialidad">⏭</button>
+                      <button type="button" class="win-button player-ctrl-btn player-heart-btn" id="heartBtn"
+                        title="Marcar perfil como favorito" aria-label="Favorito">♥</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Pantalla amarilla tipo Winamp/LCD -->
+                <div class="win-border-inset player-lcd">
+                  <span class="pixel-text player-lcd-prefix">NOW CODING:</span>
+                  <span class="pixel-text player-lcd-title" id="lcdTitle">PORTFOLIO RETRO · HTML/CSS/JS</span>
+                  <span class="pixel-text player-lcd-time" id="lcdIndex">1/4</span>
+                </div>
+
+                <!-- Barra de progreso / resumen rápido -->
+                <div class="player-progress-row">
+                  <span class="pixel-text player-time-label" id="progressLeft">UI/UX</span>
+                  <div class="win-border-inset player-progress-track" id="progressTrack" role="slider"
+                    aria-label="Progreso de especialidades" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"
+                    tabindex="0">
+                    <div class="player-progress-fill" id="progressFill" style="width: 25%"></div>
+                    <div class="win-border-outset player-progress-thumb" id="progressThumb" style="left: calc(25% - 5px)">
+                    </div>
+                  </div>
+                  <span class="pixel-text player-time-label" id="progressRight">CODE</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- VENTANA 2: LISTA DE PROYECTOS (ESTILO GIRA [B:] CON BARRA ROJA) -->
+          <section class="win-window win-border-outset" id="win-projects" data-window="projects" role="dialog"
+            aria-label="PROYECTOS [B:]">
+            <div class="win-title-bar-red">
+              <span class="win-title-text pixel-text">PROYECTOS [B:]</span>
+              <div class="win-title-controls">
+                <button type="button" class="win-button win-ctrl-btn" data-action="minimize" data-target="projects"
+                  aria-label="Minimizar ventana" title="Minimizar">_</button>
+                <button type="button" class="win-button win-ctrl-btn" data-action="maximize" data-target="projects"
+                  aria-label="Maximizar ventana" title="Maximizar">□</button>
+                <button type="button" class="win-button win-ctrl-btn" data-action="close" data-target="projects"
+                  aria-label="Cerrar ventana" title="Cerrar">×</button>
+              </div>
+            </div>
+
+            <div class="win-body">
+              <div class="tour-inner">
+                <div class="win-border-inset tour-list">
+                  <!-- Fila destacada disponibilidad FCT -->
+                  <div class="tour-row tour-row-highlight">
+                    <span class="pixel-text tour-date">FCT '26</span>
+                    <span class="pixel-text tour-city">CÁCERES / REMOTO</span>
+                    <span class="pixel-text tour-venue">Prácticas 2º DAM</span>
+                    <button type="button" class="win-button rainbow-outline-button tour-btn open-contact-btn">
+                      CONTACTO
+                    </button>
+                  </div>
+
+                  <!-- Proyecto 1 -->
+                  <div class="tour-row tour-row-alt">
+                    <span class="pixel-text tour-date" title="Fecha de creación del repositorio GitHub">14/05/26</span>
+                    <button type="button" class="pixel-text tour-city open-modal-btn" data-project="questfit"
+                      aria-label="Abrir ficha de QuestFit">QUESTFIT</button>
+                    <span class="pixel-text tour-venue">React 19 · TS · Capacitor</span>
+                    <a href="https://github.com/mdpozo/Gremio" target="_blank" rel="noopener noreferrer"
+                      class="win-button rainbow-outline-button tour-btn">GITHUB ↗</a>
+                  </div>
+
+                  <!-- Proyecto 2 -->
+                  <div class="tour-row">
+                    <span class="pixel-text tour-date" title="Fecha de creación del repositorio GitHub">18/11/26</span>
+                    <button type="button" class="pixel-text tour-city open-modal-btn" data-project="todolist"
+                      aria-label="Abrir ficha de A Punto">A PUNTO</button>
+                    <span class="pixel-text tour-venue">Flutter · Dart · OAuth2</span>
+                    <a href="https://github.com/mdpozo/a-punto-task-manager" target="_blank"
+                      rel="noopener noreferrer" class="win-button rainbow-outline-button tour-btn">GITHUB ↗</a>
+                  </div>
+
+                  <!-- Proyecto 3 -->
+                  <div class="tour-row tour-row-alt">
+                    <span class="pixel-text tour-date" title="Fecha de creación del repositorio GitHub">18/11/26</span>
+                    <button type="button" class="pixel-text tour-city open-modal-btn" data-project="patinetes"
+                      aria-label="Abrir ficha de Alquiler de Patinetes">PATINETES</button>
+                    <span class="pixel-text tour-venue">Java 21 · JavaFX · MVC</span>
+                    <a href="https://github.com/mdpozo/alquiler-patinetes-javafx" target="_blank"
+                      rel="noopener noreferrer" class="win-button rainbow-outline-button tour-btn">GITHUB ↗</a>
+                  </div>
+
+                  <!-- Proyecto 4 -->
+                  <div class="tour-row">
+                    <span class="pixel-text tour-date" title="Fecha de creación del repositorio GitHub">31/05/26</span>
+                    <button type="button" class="pixel-text tour-city open-modal-btn" data-project="mercatoweb"
+                      aria-label="Abrir ficha de MercatoWeb">MERCATOWEB</button>
+                    <span class="pixel-text tour-venue">HTML5 · CSS Grid · WPO</span>
+                    <a href="https://github.com/mdpozo/MercatoWeb" target="_blank" rel="noopener noreferrer"
+                      class="win-button rainbow-outline-button tour-btn">GITHUB ↗</a>
+                  </div>
+
+                  <!-- Formación -->
+                  <div class="tour-row tour-row-alt">
+                    <span class="pixel-text tour-date">CFGS</span>
+                    <span class="pixel-text tour-city">IMAGEN</span>
+                    <span class="pixel-text tour-venue">Iluminación, Captación y Tratamiento</span>
+                    <span class="pixel-text tour-status-done">✓ COMPLETADO</span>
+                  </div>
+
+                  <div class="tour-row tour-row-alt">
+                    <span class="pixel-text tour-date">CFGM</span>
+                    <span class="pixel-text tour-city">SISTEMAS</span>
+                    <span class="pixel-text tour-venue">Sistemas Microinformáticos y Redes</span>
+                    <span class="pixel-text tour-status-done">✓ COMPLETADO</span>
+                  </div>
+
+                  <div class="tour-row">
+                    <span class="pixel-text tour-date">DAM</span>
+                    <span class="pixel-text tour-city">DAM</span>
+                    <span class="pixel-text tour-venue">Desarrollo de Aplicaciones Multiplataforma</span>
+                    <span class="pixel-text tour-status-active">EN CURSO</span>
+                  </div>
+                </div>
+
+                <div class="tour-footer">
+                  <span class="pixel-text tour-hint">Selecciona un proyecto para abrir su ficha o usa GITHUB ↗</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- COLUMNA DERECHA -->
+        <div class="windows-col">
+
+          <!-- VENTANA 3: GALERÍA DE PROYECTOS Y STACK (ESTILO MERCHANDISE [A:] CON BARRA AZUL) -->
+          <section class="win-window win-border-outset" id="win-showcase" data-window="showcase" role="dialog"
+            aria-label="Skills y destacados [A:]">
+            <div class="win-title-bar">
+              <span class="win-title-text pixel-text">Skills &amp; Destacados [A:]</span>
+              <div class="win-title-controls">
+                <button type="button" class="win-button win-ctrl-btn" data-action="minimize" data-target="showcase"
+                  aria-label="Minimizar ventana" title="Minimizar">_</button>
+                <button type="button" class="win-button win-ctrl-btn" data-action="maximize" data-target="showcase"
+                  aria-label="Maximizar ventana" title="Maximizar">□</button>
+                <button type="button" class="win-button win-ctrl-btn" data-action="close" data-target="showcase"
+                  aria-label="Cerrar ventana" title="Cerrar">×</button>
+              </div>
+            </div>
+
+            <div class="win-body">
+              <div class="hatched-pattern merch-inner">
+                <div class="merch-grid">
+                  <!-- Tarjeta 1: QuestFit -->
+                  <div class="win-border-outset merch-card open-modal-btn" data-project="questfit" role="button"
+                    tabindex="0" aria-label="Ver detalles de QuestFit">
+                    <div class="win-border-outset merch-badge pixel-text">TOP</div>
+                    <div class="win-border-inset merch-thumb">
+                      <img src="assets/img/proyecto-questfit.svg" alt="QuestFit" loading="lazy">
+                    </div>
+                    <p class="pixel-text merch-name" title="QuestFit">QuestFit</p>
+                    <div class="win-border-inset merch-pill merch-pill-green pixel-text">REACT · TS</div>
+                  </div>
+
+                  <!-- Tarjeta 2: A Punto -->
+                  <div class="win-border-outset merch-card open-modal-btn" data-project="todolist" role="button"
+                    tabindex="0" aria-label="Ver detalles de A Punto">
+                    <div class="win-border-inset merch-thumb">
+                      <img src="assets/img/proyecto-todolist.svg" alt="A Punto ToDoList" loading="lazy">
+                    </div>
+                    <p class="pixel-text merch-name" title="A Punto (ToDoList)">A Punto</p>
+                    <div class="win-border-inset merch-pill merch-pill-green pixel-text">FLUTTER</div>
+                  </div>
+
+                  <!-- Tarjeta 3: Patinetes -->
+                  <div class="win-border-outset merch-card open-modal-btn" data-project="patinetes" role="button"
+                    tabindex="0" aria-label="Ver detalles de Alquiler de Patinetes">
+                    <div class="win-border-inset merch-thumb">
+                      <img src="assets/img/proyecto-patinetes.svg" alt="Alquiler de Patinetes" loading="lazy">
+                    </div>
+                    <p class="pixel-text merch-name" title="Alquiler de Patinetes">Patinetes</p>
+                    <div class="win-border-inset merch-pill merch-pill-green pixel-text">JAVAFX · MVC</div>
+                  </div>
+
+                  <!-- Tarjeta 4: MercatoWeb -->
+                  <div class="win-border-outset merch-card open-modal-btn" data-project="mercatoweb" role="button"
+                    tabindex="0" aria-label="Ver detalles de MercatoWeb">
+                    <div class="win-border-inset merch-thumb">
+                      <img src="assets/img/proyecto-mercatoweb.svg" alt="MercatoWeb" loading="lazy">
+                    </div>
+                    <p class="pixel-text merch-name" title="MercatoWeb">MercatoWeb</p>
+                    <div class="win-border-inset merch-pill merch-pill-blue pixel-text">HTML · CSS GRID</div>
+                  </div>
+
+                  <!-- Tarjeta 5: Stack Diseño -->
+                  <div class="win-border-outset merch-card open-modal-btn" data-project="stackDesign" role="button"
+                    tabindex="0" aria-label="Ver stack de Diseño UI/UX">
+                    <div class="win-border-inset merch-thumb merch-thumb-icon">
+                      <span class="pixel-text merch-big-glyph">UI/UX</span>
+                    </div>
+                    <p class="pixel-text merch-name">Diseño Gráfico</p>
+                    <div class="win-border-inset merch-pill merch-pill-blue pixel-text">FIGMA · ADOBE</div>
+                  </div>
+
+                  <!-- Tarjeta 6: Stack Código / Perfil Híbrido (estilo tarjeta oculta ?) -->
+                  <div class="win-border-outset merch-card open-modal-btn" data-project="stackCode" role="button"
+                    tabindex="0" aria-label="Revelar Stack Técnico Completo">
+                    <div class="win-border-inset merch-thumb merch-thumb-conic">
+                      <span class="pixel-text merch-conic-label">DAM</span>
+                      <span class="pixel-text merch-question">?</span>
+                    </div>
+                    <p class="pixel-text merch-name">Stack Completo</p>
+                    <div class="win-border-inset merch-pill merch-pill-green pixel-text">KOTLIN · JAVA · PY</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- BOTÓN INFERIOR DERECHO (ESTILO SYSTEM LOGIN) -->
+          <button type="button" class="win-border-outset system-login-btn open-contact-btn">
+            <span class="pixel-text system-login-title">CONTACTO / SYSTEM LOGIN</span>
+            <p class="pixel-text system-login-sub">Haz clic para ver email, GitHub, LinkedIn y CV</p>
+          </button>
+
+        </div>
+      </main>
+
+      <!-- ==================================================================
+           BARRA DE TAREAS FIJA ESTILO WINDOWS XP
+           ================================================================== -->
+      <footer class="xp-taskbar" role="contentinfo">
+        <!-- Botón verde Start -->
+        <button type="button" class="xp-start-btn" id="startBtn" aria-label="Menú Inicio" aria-expanded="false">
+          <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">
+            <rect x="0" y="0" width="7" height="7" fill="#ff0000"></rect>
+            <rect x="8" y="0" width="7" height="7" fill="#00ff00"></rect>
+            <rect x="0" y="8" width="7" height="7" fill="#0000ff"></rect>
+            <rect x="8" y="8" width="7" height="7" fill="#ffff00"></rect>
+          </svg>
+          <span class="pixel-text xp-start-label">start</span>
+        </button>
+
+        <div class="xp-divider"></div>
+
+        <!-- Acceso rápido a Contacto -->
+        <button type="button" class="xp-quick-btn open-contact-btn" title="Contacto directo"
+          aria-label="Abrir ventana de contacto">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <rect x="2" y="4" width="16" height="12" fill="none" stroke="white" stroke-width="1.5"></rect>
+            <path d="M2 5L10 11L18 5" fill="none" stroke="white" stroke-width="1.5"></path>
+          </svg>
+        </button>
+
+        <div class="xp-divider"></div>
+
+        <!-- Pestañas de ventanas abiertas -->
+        <div class="xp-tasks-wrap">
+          <button type="button" class="xp-task-tab active" data-task="profile">
+            <span class="pixel-text">devManuD - Perfil</span>
+          </button>
+          <button type="button" class="xp-task-tab active" data-task="projects">
+            <span class="pixel-text">PROYECTOS [B:]</span>
+          </button>
+          <button type="button" class="xp-task-tab active" data-task="showcase">
+            <span class="pixel-text">Skills [A:]</span>
+          </button>
+        </div>
+
+        <!-- Reloj en tiempo real -->
+        <div class="xp-tray">
+          <span class="pixel-text" id="xpClock">--:--</span>
+        </div>
+      </footer>
     </div>
-  </footer>
+  </div>
 
   <!-- ====================================================================
-       7. MODAL DE DETALLES DE PROYECTO (FICHA TÉCNICA WAI-ARIA)
+       MENÚ START DE WINDOWS XP (DESPLEGABLE)
+       ================================================================== -->
+  <div class="win-border-outset start-menu" id="startMenu" role="menu" aria-hidden="true">
+    <div class="start-menu-header">
+      <div class="start-avatar pixel-text">MD</div>
+      <div>
+        <div class="pixel-text start-user-name">Manuel Delgado</div>
+        <div class="pixel-text start-user-role">devManuD · DAM</div>
+      </div>
+    </div>
+    <div class="start-menu-body">
+      <button type="button" class="start-item pixel-text" data-open-window="profile">🖥 Mostrar Perfil [C:]</button>
+      <button type="button" class="start-item pixel-text" data-open-window="projects">📁 Mostrar Proyectos [B:]</button>
+      <button type="button" class="start-item pixel-text" data-open-window="showcase">🧩 Mostrar Stack [A:]</button>
+      <hr class="start-sep">
+      <button type="button" class="start-item pixel-text open-contact-btn">✉ Contacto &amp; Redes</button>
+      <a href="assets/cv/CV_Manuel_Delgado_DAM.pdf" download="CV_Manuel_Delgado_DAM.pdf" class="start-item pixel-text">📄
+        Descargar CV (PDF)</a>
+      <a href="https://github.com/mdpozo" target="_blank" rel="noopener noreferrer" class="start-item pixel-text">🌐
+        GitHub (@mdpozo)</a>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL WINDOWS: FICHA TÉCNICA DE PROYECTO / STACK
        ==================================================================== -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
-    <div class="modal-content">
-      <div class="modal-topbar">
-        <span class="mono" id="modalCategory">Frontend &amp; UI</span>
-        <button class="modal-close" aria-label="Cerrar ventana modal">Cerrar [ESC]</button>
+  <div class="win-modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="modalTitle">
+    <div class="win-border-outset win-modal-box">
+      <div class="win-title-bar">
+        <span class="pixel-text win-title-text" id="modalTopTitle">Ficha Técnica</span>
+        <button type="button" class="win-button win-ctrl-btn" id="closeProjectModal" aria-label="Cerrar modal">×</button>
       </div>
-
-      <div class="modal-header">
-        <h3 class="modal-title" id="modalTitle">Título del Proyecto</h3>
-        <div class="project-tags" id="modalTags"></div>
-      </div>
-
-      <div class="modal-image">
-        <img src="" alt="" id="modalImg">
-      </div>
-
-      <div class="modal-body-content">
-        <div class="modal-block">
-          <h4 class="modal-section-title mono">01 / Resumen &amp; Propósito</h4>
-          <p class="modal-text" id="modalSummary"></p>
+      <div class="win-modal-content">
+        <div class="win-border-inset win-modal-preview" id="modalImageBox">
+          <img src="" alt="" id="modalImg">
         </div>
-        <div class="modal-block">
-          <h4 class="modal-section-title mono">02 / Decisiones Visuales &amp; UI/UX</h4>
-          <p class="modal-text" id="modalUi"></p>
-        </div>
-        <div class="modal-block">
-          <h4 class="modal-section-title mono">03 / Arquitectura &amp; Solvencia Técnica</h4>
-          <p class="modal-text" id="modalArch"></p>
-        </div>
-      </div>
+        <h3 class="pixel-text win-modal-heading" id="modalTitle">Proyecto</h3>
+        <p class="pixel-text win-modal-cat" id="modalCategory"></p>
 
-      <div class="modal-actions">
-        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modalGithub">
-          <span>Explorar repositorio en GitHub</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
-        </a>
+        <div class="win-border-inset win-modal-scroll">
+          <p class="pixel-text win-modal-label">01 / RESUMEN &amp; PROPÓSITO:</p>
+          <p class="pixel-text win-modal-text" id="modalSummary"></p>
+
+          <p class="pixel-text win-modal-label">02 / DECISIONES VISUALES &amp; UI/UX:</p>
+          <p class="pixel-text win-modal-text" id="modalUi"></p>
+
+          <p class="pixel-text win-modal-label">03 / ARQUITECTURA &amp; STACK:</p>
+          <p class="pixel-text win-modal-text" id="modalArch"></p>
+        </div>
+
+        <div class="win-modal-tags" id="modalTags"></div>
+
+        <div class="win-modal-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="win-button rainbow-outline-button pixel-text"
+            id="modalGithub">
+            ABRIR EN GITHUB ↗
+          </a>
+          <button type="button" class="win-button pixel-text" id="closeProjectModalBtn">Cerrar</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast de notificación para copia de email -->
-  <div class="toast" id="toast" role="status" aria-live="polite">Email copiado al portapapeles</div>
+  <!-- ====================================================================
+       MODAL WINDOWS: CONTACTO / SYSTEM LOGIN
+       ==================================================================== -->
+  <div class="win-modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="contactModalTitle">
+    <div class="win-border-outset win-modal-box win-modal-small">
+      <div class="win-title-bar">
+        <span class="pixel-text win-title-text" id="contactModalTitle">SYSTEM LOGIN — Contacto [C:]</span>
+        <button type="button" class="win-button win-ctrl-btn" id="closeContactModal" aria-label="Cerrar contacto">×</button>
+      </div>
+      <div class="win-modal-content">
+        <div class="win-border-inset win-notice-yellow pixel-text">
+          DISPONIBLE PARA FCT (2º DAM) — Cáceres presencial o Remoto.
+        </div>
 
-  <!-- Scripts -->
-  <script src="js/main.js"></script>
+        <div class="win-border-inset win-contact-box">
+          <p class="pixel-text win-modal-label">CORREO ELECTRÓNICO:</p>
+          <p class="pixel-text win-email-big">mdpozo04@gmail.com</p>
+          <div class="win-modal-actions">
+            <button type="button" class="win-button rainbow-outline-button pixel-text" id="copyEmailBtn">
+              COPIAR EMAIL
+            </button>
+            <a href="mailto:mdpozo04@gmail.com?subject=Prácticas%20FCT%20DAM%20-%20Contacto%20Portfolio"
+              class="win-button pixel-text">
+              ENVIAR CORREO
+            </a>
+          </div>
+        </div>
+
+        <div class="win-border-inset win-contact-box">
+          <p class="pixel-text win-modal-label">TELÉFONO:</p>
+          <a href="tel:+34608819766" class="win-button pixel-text win-link-full">608 819 766</a>
+        </div>
+
+        <div class="win-border-inset win-contact-box">
+          <p class="pixel-text win-modal-label">PERFILES Y CURRÍCULUM:</p>
+          <div class="win-links-col">
+            <a href="https://github.com/mdpozo" target="_blank" rel="noopener noreferrer"
+              class="win-button pixel-text win-link-full">GitHub — @mdpozo ↗</a>
+            <a href="https://www.linkedin.com/in/manu-dev-dam" target="_blank" rel="noopener noreferrer"
+              class="win-button pixel-text win-link-full">LinkedIn — /in/manu-dev-dam ↗</a>
+            <a href="assets/cv/CV_Manuel_Delgado_DAM.pdf" download="CV_Manuel_Delgado_DAM.pdf"
+              class="win-button pixel-text win-link-full">Descargar CV (PDF) ⬇</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL WINDOWS: PAPELERA / SOBRE MÍ RÁPIDO
+       ==================================================================== -->
+  <div class="win-modal-backdrop" id="infoModal" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="infoModalTitle">
+    <div class="win-border-outset win-modal-box win-modal-small">
+      <div class="win-title-bar">
+        <span class="pixel-text win-title-text" id="infoModalTitle">Información del Sistema</span>
+        <button type="button" class="win-button win-ctrl-btn" id="closeInfoModal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="win-modal-content">
+        <div class="win-border-inset win-contact-box" id="infoModalBody"></div>
+        <div class="win-modal-actions">
+          <button type="button" class="win-button pixel-text" id="closeInfoModalBtn">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast estilo globo retro -->
+  <div class="win-border-outset win-toast pixel-text" id="toast" role="status" aria-live="polite">
+    ¡Email copiado al portapapeles!
+  </div>
+
+  <script src="script.js"></script>
 </body>
+
 </html>
